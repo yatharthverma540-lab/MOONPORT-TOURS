@@ -6,7 +6,7 @@
 <title>Moonport Tours – Book your seat to the Moon</title>
 <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Josefin+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-  /* ---------- Colour tokens (light = cream paper, dark = deep space) ---------- */
+  /* Main colours for the light and dark themes */
   :root {
     --bg: #f6ead2;
     --bg-alt: #ecd9b4;
@@ -45,7 +45,7 @@
   }
   html { scroll-padding-top: env(safe-area-inset-top, 0px); }
 
-  /* ---------- Base ---------- */
+  /* Basic page styles */
   * { box-sizing: border-box; }
   body {
     margin: 0;
@@ -70,7 +70,7 @@
 
   .wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.25rem; }
 
-  /* ---------- Header ---------- */
+  /* Top navigation and logo */
   header { padding: 1.1rem 0; }
   header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
   .logo { font-family: "Righteous", sans-serif; font-size: 1.6rem; text-decoration: none; display: flex; align-items: center; gap: 0.6rem; }
@@ -78,7 +78,7 @@
   nav a { margin-left: 1.4rem; text-decoration: none; font-weight: 700; }
   nav a:hover { color: var(--orange); }
 
-  /* ---------- Hero: striped sun over a perspective grid ---------- */
+  /* Main banner with the sun and grid effect */
   .hero {
     position: relative;
     overflow: hidden;
@@ -111,7 +111,7 @@
     z-index: 2;
   }
 
-  /* ---------- Buttons ---------- */
+  /* Button styles and hover effects */
   .btn {
     display: inline-block;
     font-family: "Righteous", sans-serif;
@@ -129,7 +129,7 @@
   .btn:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--ink); }
   .btn:active { transform: translate(5px, 5px); box-shadow: 0 0 0 var(--ink); }
 
-  /* ---------- Sections ---------- */
+  /* Feature cards and page sections */
   section { padding: 4rem 0; }
   .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
   .card { background: var(--panel); border: 3px solid var(--ink); border-radius: 28px 28px 28px 6px; padding: 1.5rem; }
@@ -138,7 +138,7 @@
   .card h3 { color: var(--teal); }
   .stripe { height: 14px; background: linear-gradient(var(--orange) 0 33%, var(--mustard) 33% 66%, var(--teal) 66%); }
 
-  /* ---------- Form ---------- */
+  /* Booking form */
   .booking { background: var(--bg-alt); }
   .booking .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem; align-items: start; }
   form { background: var(--panel); border: 3px solid var(--ink); border-radius: 24px; padding: 1.75rem; box-shadow: 8px 8px 0 var(--teal); }
@@ -156,7 +156,7 @@
   .check input { width: 1.4rem; height: 1.4rem; margin-top: 0.2rem; accent-color: var(--orange); flex: none; }
   form .btn { width: 100%; }
 
-  /* ---------- Confirmation (boarding pass) ---------- */
+  /* Boarding pass shown after booking */
   .pass { display: none; background: var(--panel); border: 3px solid var(--ink); border-radius: 24px; padding: 1.75rem; box-shadow: 8px 8px 0 var(--orange); }
   .pass.show { display: block; animation: pop 0.35s ease-out; }
   .pass .row { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 3px dashed var(--muted); padding: 0.6rem 0; }
@@ -276,26 +276,37 @@
 </footer>
 
 <script>
-  // Simple confirmation: hide nothing, just fill in the boarding pass.
-  var form = document.getElementById('bookingForm');
-  var pass = document.getElementById('pass');
+  // Get the form and boarding pass so we can update them after booking.
+  const bookingForm = document.getElementById("bookingForm");
+  const boardingPass = document.getElementById("pass");
+  const bookingSection = bookingForm.parentElement;
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    document.getElementById('outName').textContent = document.getElementById('name').value;
-    document.getElementById('outDest').textContent = document.getElementById('destination').value;
-    document.getElementById('outSeats').textContent = document.getElementById('seats').value;
-    document.getElementById('outEmail').textContent = document.getElementById('email').value;
-    form.parentElement.style.display = 'none';
-    pass.classList.add('show');
-    pass.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  // Show the details the visitor entered when the form is submitted.
+  bookingForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const passengerName = document.getElementById("name").value.trim();
+    const passengerEmail = document.getElementById("email").value.trim();
+    const destination = document.getElementById("destination").value;
+    const numberOfSeats = document.getElementById("seats").value;
+
+    document.getElementById("outName").textContent = passengerName;
+    document.getElementById("outDest").textContent = destination;
+    document.getElementById("outSeats").textContent = numberOfSeats;
+    document.getElementById("outEmail").textContent = passengerEmail;
+
+    bookingSection.style.display = "none";
+    boardingPass.classList.add("show");
+    boardingPass.scrollIntoView({ behavior: "smooth", block: "center" });
   });
 
-  document.getElementById('again').addEventListener('click', function () {
-    pass.classList.remove('show');
-    form.reset();
-    form.parentElement.style.display = '';
+  // Let the visitor start over and make another booking.
+  document.getElementById("again").addEventListener("click", function () {
+    boardingPass.classList.remove("show");
+    bookingForm.reset();
+    bookingSection.style.display = "";
   });
 </script>
 </body>
 </html>
+
