@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moonport Tours – Book your seat to the Moon</title>
+<link href="https://fonts.googleapis.com/css2?family=Righteous&family=Josefin+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Main colours for the light and dark themes */
+  :root {
+    --bg: #f6ead2;
+    --bg-alt: #ecd9b4;
+    --ink: #1c1a4a;
+    --muted: #4a4770;
+    --orange: #e8501a;
+    --mustard: #e9a912;
+    --teal: #138d80;
+    --panel: #fff6e2;
+    --on-orange: #fff6e2;
+    --grid: rgba(28, 26, 74, 0.18);
+    color-scheme: light;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14123a;
+      --bg-alt: #1d1a52;
+      --ink: #f6ead2;
+      --muted: #c3bde0;
+      --orange: #ff6a2b;
+      --mustard: #f2b632;
+      --teal: #35c7b5;
+      --panel: #221e5e;
+      --on-orange: #14123a;
+      --grid: rgba(53, 199, 181, 0.35);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14123a; --bg-alt: #1d1a52; --ink: #f6ead2; --muted: #c3bde0;
+    --orange: #682d14; --mustard: #f2b632; --teal: #35c7b5; --panel: #221e5e;
+    --on-orange: #14123a; --grid: rgba(53, 199, 181, 0.35); color-scheme: dark;
+  }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+
+  /* Basic page styles */
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Josefin Sans", "Trebuchet MS", Arial, sans-serif;
+    font-size: 1.15rem;
+    line-height: 1.6;
+  }
+  h1, h2, h3 {
+    font-family: "Righteous", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+    font-weight: 400;
+    line-height: 1.05;
+    margin: 0 0 0.5em;
+  }
+  h1 { font-size: clamp(2.8rem, 9vw, 6rem); letter-spacing: 0.01em; }
+  h2 { font-size: clamp(1.9rem, 5vw, 3rem); }
+  h3 { font-size: 1.5rem; }
+  p { margin: 0 0 1em; max-width: 62ch; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px; }
+
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.25rem; }
+
+  /* Top navigation and logo */
+  header { padding: 1.1rem 0; }
+  header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .logo { font-family: "Righteous", sans-serif; font-size: 1.6rem; text-decoration: none; display: flex; align-items: center; gap: 0.6rem; }
+  .logo-dot { width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 4px var(--bg), 0 0 0 7px var(--teal); }
+  nav a { margin-left: 1.4rem; text-decoration: none; font-weight: 700; }
+  nav a:hover { color: var(--orange); }
+
+  /* Main banner with the sun and grid effect */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 3.5rem 0 0;
+    text-align: center;
+    background: linear-gradient(var(--bg) 0%, var(--bg-alt) 100%);
+  }
+  .hero p { margin-left: auto; margin-right: auto; color: var(--muted); }
+  .sun {
+    width: min(70vw, 360px);
+    aspect-ratio: 1;
+    margin: 2.5rem auto -8rem;
+    border-radius: 50%;
+    background:
+      repeating-linear-gradient(to bottom, transparent 0 14px, var(--bg-alt) 14px 20px) bottom / 100% 55% no-repeat,
+      linear-gradient(to bottom, var(--mustard), var(--orange));
+    position: relative;
+    z-index: 1;
+  }
+  .floor {
+    height: 280px;
+    background:
+      repeating-linear-gradient(to right, var(--grid) 0 2px, transparent 2px 70px),
+      repeating-linear-gradient(to bottom, var(--grid) 0 2px, transparent 2px 40px),
+      var(--bg);
+    transform: perspective(300px) rotateX(55deg);
+    transform-origin: top;
+    border-top: 4px solid var(--teal);
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Button styles and hover effects */
+  .btn {
+    display: inline-block;
+    font-family: "Righteous", sans-serif;
+    font-size: 1.2rem;
+    padding: 0.8rem 2rem;
+    border: 3px solid var(--ink);
+    border-radius: 999px;
+    background: var(--orange);
+    color: var(--on-orange);
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 5px 5px 0 var(--ink);
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .btn:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--ink); }
+  .btn:active { transform: translate(5px, 5px); box-shadow: 0 0 0 var(--ink); }
+
+  /* Feature cards and page sections */
+  section { padding: 4rem 0; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+  .card { background: var(--panel); border: 3px solid var(--ink); border-radius: 28px 28px 28px 6px; padding: 1.5rem; }
+  .card:nth-child(2) { border-radius: 28px 6px 28px 28px; }
+  .card:nth-child(3) { border-radius: 6px 28px 28px 28px; }
+  .card h3 { color: var(--teal); }
+  .stripe { height: 14px; background: linear-gradient(var(--orange) 0 33%, var(--mustard) 33% 66%, var(--teal) 66%); }
+
+  /* Booking form */
+  .booking { background: var(--bg-alt); }
+  .booking .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem; align-items: start; }
+  form { background: var(--panel); border: 3px solid var(--ink); border-radius: 24px; padding: 1.75rem; box-shadow: 8px 8px 0 var(--teal); }
+  label { display: block; font-weight: 700; margin: 1rem 0 0.3rem; }
+  input[type="text"], input[type="email"], input[type="number"], select {
+    width: 100%;
+    font: inherit;
+    padding: 0.7rem 0.9rem;
+    border: 3px solid var(--ink);
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .check { display: flex; gap: 0.6rem; align-items: flex-start; margin: 1.2rem 0; font-weight: 400; }
+  .check input { width: 1.4rem; height: 1.4rem; margin-top: 0.2rem; accent-color: var(--orange); flex: none; }
+  form .btn { width: 100%; }
+
+  /* Boarding pass shown after booking */
+  .pass { display: none; background: var(--panel); border: 3px solid var(--ink); border-radius: 24px; padding: 1.75rem; box-shadow: 8px 8px 0 var(--orange); }
+  .pass.show { display: block; animation: pop 0.35s ease-out; }
+  .pass .row { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 3px dashed var(--muted); padding: 0.6rem 0; }
+  .pass .row:last-of-type { border-bottom: 0; }
+  .pass dt { color: var(--muted); }
+  .pass dd { margin: 0; font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+  .ok { display: inline-block; background: var(--teal); color: var(--on-orange); padding: 0.2rem 0.9rem; border-radius: 999px; font-family: "Righteous", sans-serif; }
+  @keyframes pop { from { transform: scale(0.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  footer { padding: 2rem 0 3rem; text-align: center; color: var(--muted); }
+
+  @media (prefers-reduced-motion: reduce) { .pass.show { animation: none; } .btn { transition: none; } }
+  @media (max-width: 560px) { nav a { margin-left: 0.9rem; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="logo-dot"></span>Moonport</a>
+    <nav>
+      <a href="#why">Why go</a>
+      <a href="#book">Book a seat</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <h1>Tomorrow leaves<br>at sunrise.</h1>
+      <p>Moonport Tours flies you to the Lunar Garden Hotel in three days, with a window seat and a proper dinner.</p>
+      <a class="btn" href="#book">Reserve my seat</a>
+    </div>
+    <div class="sun" aria-hidden="true"></div>
+    <div class="floor" aria-hidden="true"></div>
+  </div>
+
+  <div class="stripe"></div>
+
+  <!-- FEATURES -->
+  <section id="why">
+    <div class="wrap">
+      <h2>What’s on board</h2>
+      <div class="features">
+        <div class="card">
+          <h3>Window seats</h3>
+          <p>Every cabin has a panoramic window, so you watch Earth shrink from the first hour.</p>
+        </div>
+        <div class="card">
+          <h3>Gravity dinners</h3>
+          <p>Hot meals served on plates that stay on the table. Dessert is optional but expected.</p>
+        </div>
+        <div class="card">
+          <h3>Return ticket</h3>
+          <p>Your round trip is included, so you will definitely be home for the weekend.</p>
+        </div>
+      </div>  
+    </div>
+  </section>
+
+  <div class="stripe"></div>
+
+  <!-- BOOKING FORM -->
+  <section class="booking" id="book">
+    <div class="wrap">
+      <div>
+        <h2>Book your seat</h2>
+        <p>Fill in the form and we will print your boarding pass straight away. Seats are limited to 40 per launch.</p>
+
+        <form id="bookingForm">
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name" placeholder="e.g. Ada Lovelace" required>
+
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+          <label for="destination">Destination</label>
+          <select id="destination" name="destination">
+            <option>Lunar Garden Hotel</option>
+            <option>Mars Overlook Lodge</option>
+            <option>Orbital Ring Station</option>
+          </select>
+
+          <label for="seats">Number of seats</label>
+          <input type="number" id="seats" name="seats" min="1" max="6" value="1" required>
+
+          <label class="check" for="agree">
+            <input type="checkbox" id="agree" name="agree" required>
+            I agree to be home by Sunday.
+          </label>
+
+          <button type="submit" class="btn">Print my boarding pass</button>
+        </form>
+      </div>
+
+      <!-- CONFIRMATION -->
+      <div class="pass" id="pass" role="status" aria-live="polite">
+        <span class="ok">Seat confirmed</span>
+        <h2 style="margin-top:0.6rem">Welcome aboard, <span id="outName"></span>.</h2>
+        <dl style="margin:0">
+          <div class="row"><dt>Destination</dt><dd id="outDest"></dd></div>
+          <div class="row"><dt>Seats</dt><dd id="outSeats"></dd></div>
+          <div class="row"><dt>Pass sent to</dt><dd id="outEmail"></dd></div>
+          <div class="row"><dt>Launch</dt><dd>Tomorrow, 06:00</dd></div>
+        </dl>
+        <p style="margin-top:1rem">Pack light and bring a jacket. It gets chilly at the dark side.</p>
+        <button type="button" class="btn" id="again">Book another seat</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Moonport Tours · A demo page built with plain HTML and CSS.</div>
+</footer>
+
+<script>
+  // Get the form and boarding pass so we can update them after booking.
+  const bookingForm = document.getElementById("bookingForm");
+  const boardingPass = document.getElementById("pass");
+  const bookingSection = bookingForm.parentElement;
+
+  // Show the details the visitor entered when the form is submitted.
+  bookingForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const passengerName = document.getElementById("name").value.trim();
+    const passengerEmail = document.getElementById("email").value.trim();
+    const destination = document.getElementById("destination").value;
+    const numberOfSeats = document.getElementById("seats").value;
+
+    document.getElementById("outName").textContent = passengerName;
+    document.getElementById("outDest").textContent = destination;
+    document.getElementById("outSeats").textContent = numberOfSeats;
+    document.getElementById("outEmail").textContent = passengerEmail;
+
+    bookingSection.style.display = "none";
+    boardingPass.classList.add("show");
+    boardingPass.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  // Let the visitor start over and make another booking.
+  document.getElementById("again").addEventListener("click", function () {
+    boardingPass.classList.remove("show");
+    bookingForm.reset();
+    bookingSection.style.display = "";
+  });
+</script>
+</body>
+</html>
